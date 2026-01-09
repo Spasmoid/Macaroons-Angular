@@ -1,0 +1,67 @@
+.advantage-circle {
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  background-color: #821328;
+  position: relative;
+  margin-bottom: 13px;
+  transition: .3s;
+}
+
+.advantage-circle-number {
+  width: 100%;
+  height: 100%;
+  font-size: 60px;
+  color: #ffffff;
+  font-weight: bold;
+  position: absolute;
+  text-align: center;
+  top: 17px;
+  transition: .3s;
+}
+
+.advantage-heading {
+  font-size: 20px;
+  color: #331907;
+  font-weight: bold;
+  margin-bottom: 19px;
+}
+
+.advantage-text {
+  font-size: 15px;
+  line-height: 20px;
+  color: #331907;
+  font-family: Gilroy-Medium, sans-serif;
+}
+
+.advantage:hover .advantage-circle {
+  background-color: #eba8b1;
+}
+.advantage:hover .advantage-circle-number {
+  color: #821328;
+}
+
+@media screen and (max-width: 1023px) {
+  .advantage-circle {
+    justify-self: center;
+  }
+
+  .advantage-heading {
+    text-align: center;
+  }
+
+  .advantage-text {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 574px) {
+  .advantage-heading {
+    font-size: 18px;
+  }
+
+  .advantage-text {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}

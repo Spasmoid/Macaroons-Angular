@@ -1,0 +1,15 @@
+<div class="product">
+  <div class="product-image">
+    <img src="assets/images/{{product.image}}" alt="Товар">
+  </div>
+  <h3 class="product-heading">{{product.title}}</h3>
+  <div class="product-order">
+    <div class="product-order-info">
+      <div class="product-order-info-quantity">{{product.quantity}} шт.</div>
+      <div class="product-order-info-price">{{product.price | currency: 'RUB': 'symbol': '1.2-2'}}</div>
+    </div>
+    <div class="product-order-action">
+      <button class="button product-button" Button (click)="addProductToCart()">Заказать</button>
+    </div>
+  </div>
+</div>
