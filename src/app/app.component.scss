@@ -82,30 +82,12 @@
   z-index: 10;
 }
 
-.button {
-  font-size: 18px;
-  letter-spacing: 0;
-  color: #ffffff;
-  font-weight: bold;
-  background: linear-gradient(0deg, #71081d 0%, #d7475c 100%);
-  cursor: pointer;
-  border: none;
-  outline: none;
-  text-align: center;
-  transition: .3s;
-  font-family: Gilroy, sans-serif;
-}
-
 .button.main-button {
   border-radius: 30px;
   width: 240px;
   height: 61px;
   position: relative;
   z-index: 10;
-}
-
-.button:hover {
-  filter: drop-shadow(0px 5px 5px rgba(130,19,40,0.5));
 }
 
 .cakes-image {
@@ -194,49 +176,6 @@
   align-items: start;
   column-gap: 100px;
 }
-
-.advantage-circle {
-  border-radius: 50%;
-  width: 70px;
-  height: 70px;
-  background-color: #821328;
-  position: relative;
-  margin-bottom: 13px;
-  transition: .3s;
-}
-
-.advantage-circle-number {
-  width: 100%;
-  height: 100%;
-  font-size: 60px;
-  color: #ffffff;
-  font-weight: bold;
-  position: absolute;
-  text-align: center;
-  top: 17px;
-  transition: .3s;
-}
-
-.advantage-heading {
-  font-size: 20px;
-  color: #331907;
-  font-weight: bold;
-  margin-bottom: 19px;
-}
-
-.advantage-text {
-  font-size: 15px;
-  line-height: 20px;
-  color: #331907;
-  font-family: Gilroy-Medium, sans-serif;
-}
-
-.advantage:hover .advantage-circle {
-  background-color: #eba8b1;
-}
-.advantage:hover .advantage-circle-number {
-  color: #821328;
-}
 /*-----------------------------------------------------------------------*/
 .products {
   background-color: #eba8b1;
@@ -257,59 +196,6 @@
   column-gap: 29px;
   align-items: center;
   justify-items: center;
-}
-
-.product {
-  width: 263px;
-  border-radius: 20px;
-  border: 2px solid #ffffff;
-  position: relative;
-  padding: 0 21px 28px 21px;
-  box-sizing: border-box;
-}
-
-.product:hover .product-image img {
-  transform: scale(1.2);
-}
-
-.product-image {
-  text-align: center;
-  position: relative;
-  height: 110px;
-}
-
-.product-image img {
-  position: relative;
-  bottom: 60px;
-  transition: .5s;
-}
-
-.product-heading {
-  font-size: 18px;
-  color: #ffffff;
-  font-family: Tavolga, sans-serif;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.product-order {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.product-order-info-quantity, .product-order-info-price {
-  font-size: 15px;
-  color: #ffffff;
-}
-.product-order-info-quantity {
-  margin-bottom: 15px;
-}
-
-.button.product-button {
-  width: 130px;
-  height: 51px;
-  border-radius: 25px;
 }
 /*-----------------------------------------------------------------------*/
 .order {
@@ -469,12 +355,12 @@
   padding: 16px 11px 14px 11px;
   font-size: 15px;
   color: #770a1d;
-  width: 173px;
+  width: 110px;
   box-sizing: border-box;
   font-family: Gilroy-Medium, sans-serif;
   position: absolute;
-  top: 60px;
-  left: -193px;
+  top: 70px;
+  left: -135px;
   cursor: auto;
   transition: all .5s ease;
   transform: translateY(0);
@@ -492,7 +378,7 @@
   border-right: 2px solid #770a1d;
   position: absolute;
   transform: rotate(45deg);
-  top: 25px;
+  top: 16px;
   right: -9px;
 }
 
@@ -510,10 +396,37 @@
   bottom: 30px;
   right: 30px;
   z-index: 9999;
+  overflow: visible;
+}
+
+.present-icon::after {
+  content: attr(data-badge);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  background-color: #feefee;
+  border: 2px solid #770a1d;
+  color: #770a1d;
+  font-family: Gilroy-Medium, sans-serif;
+  font-size: 18px;
+  position: absolute;
+  z-index: 99999;
+  top: 0;
+  right: 0;
+  border-radius: 50%;
 }
 
 .present-icon:hover {
   box-shadow: 0 0 10px 2px rgba(130,19,40,0.5);
+}
+
+.present-icon img {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  left: -4px;
 }
 
 .present-icon:hover .present-text {
@@ -588,18 +501,6 @@
     justify-content: center;
     column-gap: 62px;
     row-gap: 85px;
-  }
-
-  .advantage-circle {
-    justify-self: center;
-  }
-
-  .advantage-heading {
-    text-align: center;
-  }
-
-  .advantage-text {
-    text-align: center;
   }
   /*------------------------------------------------------------------------*/
   .order .container {
@@ -821,15 +722,6 @@
   .advantages-items {
     grid-template-columns: 165px 165px;
     column-gap: 21px;
-  }
-
-  .advantage-heading {
-    font-size: 18px;
-  }
-
-  .advantage-text {
-    font-size: 13px;
-    line-height: 18px;
   }
 }
 

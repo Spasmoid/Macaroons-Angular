@@ -1,16 +1,22 @@
-import { Component } from '@angular/core';
+import {Component, LOCALE_ID, OnInit} from '@angular/core';
 import {AdvantageType} from "./types/advantage.type";
 import {ProductType} from "./types/product.type";
 import {formValuesType} from "./types/form-values.type";
+import {ProductsService} from "./services/products.service";
+import {CartService} from "./services/cart.service";
+import { registerLocaleData } from '@angular/common';
+import localeRu from '@angular/common/locales/ru';
+registerLocaleData(localeRu);
 
 @Component({
   selector: 'app-component',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  styleUrls: ['./app.component.scss'],
+  providers: [{ provide: LOCALE_ID, useValue: 'ru-RU' }]
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   public showPresent: boolean = true;
-  public phoneNumber: string = '+375 (29) 368-98-68';
+  public phoneNumber: number = 375293689868;
   public instagramLink: string = 'https://www.instagram.com/';
 
   public advantages: AdvantageType[] = [
@@ -32,32 +38,13 @@ export class AppComponent {
     }
   ];
 
-  public products: ProductType[] = [
-    {
-      title: 'Макарун с малиной',
-      image: 'product-1.png',
-      quantity: 1,
-      price: 1.70
-    },
-    {
-      title: 'Макарун с манго',
-      image: 'product-2.png',
-      quantity: 1,
-      price: 1.70
-    },
-    {
-      title: 'Пирог с ванилью',
-      image: 'product-3.png',
-      quantity: 1,
-      price: 1.70
-    },
-    {
-      title: 'Пирог с фисташками',
-      image: 'product-4.png',
-      quantity: 1,
-      price: 1.70
-    },
-  ];
+  public products: ProductType[] = [];
+
+  constructor(private productsService: ProductsService, public cartService: CartService) { }
+
+  ngOnInit() {
+    this.products = this.productsService.getProducts();
+  }
 
   public scrollTo(target: HTMLElement): void {
     target.scrollIntoView({behavior: 'smooth'});
@@ -70,7 +57,9 @@ export class AppComponent {
   }
 
   public placeOrder(product: ProductType, target: HTMLElement): void {
+    this.cartService.count++;
     this.scrollTo(target);
     this.FormValues.title = product.title.toUpperCase();
+    alert(`${product.title} добавлен в корзину!`)
   }
 }
